@@ -86,7 +86,6 @@ def get_dashboard_stats():
     no_photo_count = base_query.filter(Visitor.photo_path.is_(None)).count()
     
     # Get recent checked-out visitors
-    # Get recent checked-out visitors
     now = datetime.now()
     recent_checked_out = base_query.filter_by(status='checked_out').order_by(desc(Visitor.check_out_time)).limit(5).all()
     recent_visitors = []

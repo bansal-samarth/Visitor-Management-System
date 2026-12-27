@@ -1,10 +1,13 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
 class Config:
     # Base configuration
     SQLALCHEMY_DATABASE_URI = 'sqlite:///vms.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    JWT_SECRET_KEY = 'your-secret-key'  # Change this in production
+    JWT_SECRET_KEY = os.environ['JWT_SECRET_KEY']  # Set in server/.env
     UPLOAD_FOLDER = 'visitor_photos'
 
 class DevelopmentConfig(Config):

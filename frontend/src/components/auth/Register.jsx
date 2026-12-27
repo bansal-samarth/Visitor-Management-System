@@ -169,8 +169,7 @@ const Register = () => {
                   onChange={handleChange}
                 >
                   <option value="employee">Employee</option>
-                  <option value="receptionist">Receptionist</option>
-                  <option value="supervisor">Supervisor</option>
+                  <option value="security">Security</option>
                   <option value="admin">Administrator</option>
                 </select>
               </div>

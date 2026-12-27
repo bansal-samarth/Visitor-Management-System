@@ -104,7 +104,7 @@ const PendingVisitors = () => {
 
     try {
       const response = await emailjs.send(
-        'service_96w0zr2',
+        'service_2ffsfsf',
         isApproved ? 'APPROVAL_TEMPLATE' : 'REJECTION_TEMPLATE',
         templateParams,
         'd3E7xFu8nBnZQ6ARE'

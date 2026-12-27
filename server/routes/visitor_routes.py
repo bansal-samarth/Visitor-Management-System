@@ -224,8 +224,8 @@ def pre_approve_visitor():
     db.session.add(new_visitor)
     db.session.commit()
 
-    checkin_url = f"http://localhost:5000/api/visitors/{new_visitor.id}/check-in"
-    qr_code_image = generate_qr_code(checkin_url)
+    # checkin_url = f"http://localhost:5000/api/visitors/{new_visitor.id}/check-in"
+    # qr_code_image = generate_qr_code(checkin_url)
     
     # Here you would send QR code/e-pass to visitor
     # This is a placeholder for actual notification logic
@@ -234,20 +234,28 @@ def pre_approve_visitor():
     return jsonify({'message': 'Visitor pre-approved successfully', 'visitor': new_visitor.to_dict()}), 200
 
 
-# # For Testing Purposes
-# @visitor_bp.route('/visitors/<int:visitor_id>/pending', methods=['PUT'])
-# @jwt_required()
-# def set_visitor_pending(visitor_id):
-#     current_user_id = get_jwt_identity()
-#     visitor = Visitor.query.get_or_404(visitor_id)
+# For Testing Purposes
+@visitor_bp.route('/visitors/<int:visitor_id>/pending', methods=['PUT'])
+@jwt_required()
+def set_visitor_pending(visitor_id):
+    current_user_id = get_jwt_identity()
+    visitor = Visitor.query.get_or_404(visitor_id)
     
-#     # Check if the current user is the host or an admin
-#     if visitor.host_id != current_user_id and User.query.get(current_user_id).role != 'admin':
-#         return jsonify({'message': 'Unauthorized'}), 403
+    # Check if the current user is the host or an admin
+    if visitor.host_id != current_user_id and User.query.get(current_user_id).role != 'admin':
+        return jsonify({'message': 'Unauthorized'}), 403
     
-#     visitor.status = 'pending'
-#     db.session.commit()
+    visitor.status = 'pending'
+    db.session.commit()
 
-#     print(f"Visitor {visitor.full_name} status set to pending")
+    print(f"Visitor {visitor.full_name} status set to pending")
     
-#     return jsonify({'message': 'Visitor status set to pending', 'visitor': visitor.to_dict()})
+    return jsonify({'message': 'Visitor status set to pending', 'visitor': visitor.to_dict()})
+
+# @visitor_bp.route('/visitors/mail', methods=['GET'])
+# @jwt_required()
+# def check_mail(email):
+#     mail = BanEmail.query.get(email)
+#     if mail:
+#         return jsonify({'message': 'Email is banned'}), 400
+#     return jsonify({'message': 'Email is not banned'}), 200
